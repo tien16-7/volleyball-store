@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const multiply =(num1,num2)=> {
+            let tich = num1 * num2;
+            console.log("Tich la : " + tich);
+        }
+        multiply(5, 10);
+
+
+        const toCelsius = (fahrenheit)=> {
+            let celsius = (fahrenheit - 32) * 5/9;
+            console.log("Do F la : " + fahrenheit + " va do Celsius la : " + celsius);
+        }
+        toCelsius(98);
+         
+
+
+        const padZeros = (num, totalLen) => {
+    let numStr = num.toString();
+    let numZeros = totalLen - numStr.length;
+    
+   
+        for (let i = 1; i <= numZeros; i++) {
+            numStr = "0" + numStr;
+        }
+    
+    
+    return numStr;
+};
+
+console.log(padZeros(5, 4));  
+  
+
+
+    </script>
+</body>
+</html>

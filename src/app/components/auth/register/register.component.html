@@ -1,0 +1,120 @@
+
+<div class="auth-page">
+    <div class="auth-container">
+      <div class="auth-box">
+        <h2>Đăng ký tài khoản</h2>
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+          <!-- Họ và tên -->
+          <div class="form-group">
+            <label for="fullName">Họ và tên</label>
+            <input 
+              type="text" 
+              id="fullName" 
+              formControlName="fullName" 
+              class="form-control"
+              placeholder="Nhập họ và tên của bạn"
+            >
+            <div class="error-message" *ngIf="registerForm.get('fullName')?.invalid && registerForm.get('fullName')?.touched">
+              <span *ngIf="registerForm.get('fullName')?.errors?.['required']">Họ và tên là bắt buộc</span>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input 
+              type="email" 
+              id="email" 
+              formControlName="email" 
+              class="form-control"
+              placeholder="Nhập email của bạn"
+            >
+            <div class="error-message" *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+              <span *ngIf="registerForm.get('email')?.errors?.['required']">Email là bắt buộc</span>
+              <span *ngIf="registerForm.get('email')?.errors?.['email']">Email không hợp lệ</span>
+            </div>
+          </div>
+
+          <!-- Số điện thoại -->
+          <div class="form-group">
+            <label for="phone">Số điện thoại</label>
+            <input 
+              type="tel" 
+              id="phone" 
+              formControlName="phone" 
+              class="form-control"
+              placeholder="Nhập số điện thoại của bạn"
+            >
+            <div class="error-message" *ngIf="registerForm.get('phone')?.invalid && registerForm.get('phone')?.touched">
+              <span *ngIf="registerForm.get('phone')?.errors?.['required']">Số điện thoại là bắt buộc</span>
+            </div>
+          </div>
+
+          <!-- Địa chỉ -->
+          <div class="form-group">
+            <label for="address">Địa chỉ</label>
+            <input 
+              type="text" 
+              id="address" 
+              formControlName="address" 
+              class="form-control"
+              placeholder="Nhập địa chỉ của bạn"
+            >
+            <div class="error-message" *ngIf="registerForm.get('address')?.invalid && registerForm.get('address')?.touched">
+              <span *ngIf="registerForm.get('address')?.errors?.['required']">Địa chỉ là bắt buộc</span>
+            </div>
+          </div>
+
+          <!-- Mật khẩu -->
+          <div class="form-group">
+            <label for="password">Mật khẩu</label>
+            <input 
+              type="password" 
+              id="password" 
+              formControlName="password" 
+              class="form-control"
+              placeholder="Nhập mật khẩu"
+            >
+            <div class="error-message" *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+              <span *ngIf="registerForm.get('password')?.errors?.['required']">Mật khẩu là bắt buộc</span>
+              <span *ngIf="registerForm.get('password')?.errors?.['minlength']">Mật khẩu phải có ít nhất 6 ký tự</span>
+            </div>
+          </div>
+
+          <!-- Xác nhận mật khẩu -->
+          <div class="form-group">
+            <label for="confirmPassword">Xác nhận mật khẩu</label>
+            <input 
+              type="password" 
+              id="confirmPassword" 
+              formControlName="confirmPassword" 
+              class="form-control"
+              placeholder="Nhập lại mật khẩu"
+            >
+            <div class="error-message" *ngIf="registerForm.errors?.['passwordMismatch']">
+              Mật khẩu không khớp
+            </div>
+          </div>
+
+          <!-- Error message -->
+          <div class="error-message" *ngIf="errorMessage">
+            {{ errorMessage }}
+          </div>
+
+          <!-- Submit button -->
+          <button 
+            type="submit" 
+            class="btn-submit" 
+            [disabled]="registerForm.invalid || isLoading"
+          >
+            {{ isLoading ? 'Đang đăng ký...' : 'Đăng ký' }}
+          </button>
+
+          <!-- Login link -->
+          <div class="auth-links">
+            <p>Đã có tài khoản? <a routerLink="/auth/login">Đăng nhập</a></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>

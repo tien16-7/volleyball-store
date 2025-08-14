@@ -1,0 +1,188 @@
+<!-- product-list -->
+<section class="product-list">
+  <div class="container-fluid">
+    <div class="section-header">
+      <h2 class="section-title">DỤNG CỤ BÓNG CHUYỀN</h2>
+      <div class="section-icon-wrapper">
+        <span class="decorative-line left"></span>
+        <div class="section-icon">
+          <i class="fas fa-volleyball-ball"></i>
+        </div>
+        <span class="decorative-line right"></span>
+      </div>
+      <p class="section-desc">Các loại bóng, lưới, giày và phụ kiện phục vụ môn bóng chuyền</p>
+      <a href="#" class="view-more">Xem thêm</a>
+    </div>
+
+    <div class="products-slider">
+      <button class="slider-nav prev" (click)="prevPage('regular')" [class.disabled]="currentPage.regular === 0">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+
+      <div class="products-grid">
+        <div class="product-card" *ngFor="let product of getDisplayedProducts('regular')">
+          <div class="product-image" [routerLink]="['/san-pham', product.id]" style="cursor: pointer;">
+            <img [src]="getImageUrl(product.image)" [alt]="product.name" (error)="handleImageError($event)">
+            <span class="stock-status" *ngIf="product.stock > 0">Còn hàng</span>
+            <div class="product-overlay">
+              <button class="quick-view-btn" (click)="quickView(product)">
+                <i class="fas fa-eye"></i>
+              </button>
+              <button class="wishlist-btn" (click)="addToWishlist(product)">
+                <i class="fas fa-heart"></i>
+              </button>
+            </div>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name" [routerLink]="['/san-pham', product.id]" style="cursor: pointer;">{{product.name}}</h3>
+            <div class="product-price">
+              <span class="current-price">{{formatPrice(product.price)}}đ</span>
+            </div>
+            <div class="product-actions">
+              <button class="view-more-btn" [routerLink]="['/san-pham', product.id]">
+                <i class="fas fa-info-circle"></i>
+                Xem thêm
+              </button>
+              <button class="buy-now-btn" (click)="buyNow(product)">
+                <i class="fas fa-shopping-cart"></i>
+                Mua ngay
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="slider-nav next" (click)="nextPage('regular')" 
+              [class.disabled]="currentPage.regular === getTotalPages('regular') - 1">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+
+<!-- BOSS THỜI THƯỢNG -->
+<section class="product-list">
+  <div class="container-fluid">
+    <div class="section-header">
+      <h2 class="section-title">Quần áo thể thao</h2>
+      <div class="section-icon-wrapper">
+        <span class="decorative-line left"></span>
+        <div class="section-icon">
+          <i class="fas fa-volleyball-ball"></i>
+        </div>
+        <span class="decorative-line right"></span>
+      </div>
+      <p class="section-desc">Các loại đồ quần áo thể thao dễ thương dành cho đam mê</p>
+      <a href="#" class="view-more">Xem thêm</a>
+    </div>
+
+    <div class="products-slider">
+      <button class="slider-nav prev" (click)="prevPage('fashionable')" 
+              [class.disabled]="currentPage.fashionable === 0">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+
+      <div class="products-grid">
+        <div class="product-card" *ngFor="let product of getDisplayedProducts('fashionable')">
+          <div class="product-image" [routerLink]="['/san-pham', product.id]" style="cursor: pointer;">
+            <img [src]="getImageUrl(product.image)" [alt]="product.name" (error)="handleImageError($event)">
+            <span class="stock-status" *ngIf="product.stock > 0">Còn hàng</span>
+            <div class="product-overlay">
+              <button class="quick-view-btn" (click)="quickView(product)">
+                <i class="fas fa-eye"></i>
+              </button>
+              <button class="wishlist-btn" (click)="addToWishlist(product)">
+                <i class="fas fa-heart"></i>
+              </button>
+            </div>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name" [routerLink]="['/san-pham', product.id]" style="cursor: pointer;">{{product.name}}</h3>
+            <div class="product-price">
+              <span class="current-price">{{formatPrice(product.price)}}đ</span>
+            </div>
+            <div class="product-actions">
+              <button class="view-more-btn" [routerLink]="['/san-pham', product.id]">
+                <i class="fas fa-info-circle"></i>
+                Xem thêm
+              </button>
+              <button class="buy-now-btn" (click)="buyNow(product)">
+                <i class="fas fa-shopping-cart"></i>
+                Mua ngay
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="slider-nav next" (click)="nextPage('fashionable')" 
+              [class.disabled]="currentPage.fashionable === getTotalPages('fashionable') - 1">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+ </section>
+
+ <!-- BOSS GIÀU CÓ  -->
+<section class="product-list">
+  <div class="container-fluid">
+    <div class="section-header">
+      <h2 class="section-title">Dụng cụ thể thao</h2>
+      <div class="section-icon-wrapper">
+        <span class="decorative-line left"></span>
+        <div class="section-icon">
+          <i class="fas fa-gem"></i>
+        </div>
+        <span class="decorative-line right"></span>
+      </div>
+      <p class="section-desc">Những dụng cụ thể thao dành cho đam mê của bạn</p>
+      <a href="#" class="view-more">Xem thêm</a>
+    </div>
+
+    <div class="products-slider">
+      <button class="slider-nav prev" (click)="prevPage('wealthy')" 
+              [class.disabled]="currentPage.wealthy === 0">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+
+      <div class="products-grid">
+        <div class="product-card" *ngFor="let product of getDisplayedProducts('wealthy')">
+          <div class="product-image" [routerLink]="['/san-pham', product.id]" style="cursor: pointer;">
+            <img [src]="getImageUrl(product.image)" [alt]="product.name" (error)="handleImageError($event)">
+            <span class="stock-status" *ngIf="product.stock > 0">Còn hàng</span>
+            <div class="product-overlay">
+              <button class="quick-view-btn" (click)="quickView(product)">
+                <i class="fas fa-eye"></i>
+              </button>
+              <button class="wishlist-btn" (click)="addToWishlist(product)">
+                <i class="fas fa-heart"></i>
+              </button>
+            </div>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name" [routerLink]="['/san-pham', product.id]" style="cursor: pointer;">{{product.name}}</h3>
+            <div class="product-price">
+              <span class="current-price">{{formatPrice(product.price)}}đ</span>
+            </div>
+            <div class="product-actions">
+              <button class="view-more-btn" [routerLink]="['/san-pham', product.id]">
+                <i class="fas fa-info-circle"></i>
+                Xem thêm
+              </button>
+              <button class="buy-now-btn" (click)="buyNow(product)">
+                <i class="fas fa-shopping-cart"></i>
+                Mua ngay
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="slider-nav next" (click)="nextPage('wealthy')" 
+              [class.disabled]="currentPage.wealthy === getTotalPages('wealthy') - 1">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+</section> 

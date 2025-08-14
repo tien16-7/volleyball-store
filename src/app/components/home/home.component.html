@@ -1,0 +1,135 @@
+<div class="home-page">
+  <!--  Contact -->
+  <div class="fixed-contact">
+    <a href="tel:+84123456789" class="phone-button">
+      <i class="fas fa-phone-alt"></i>
+    </a>
+    <a href="https://m.me/littledog" target="_blank" class="messenger-button">
+      <i class="fab fa-facebook-messenger"></i>
+    </a>
+  </div>
+
+  <!-- Side Banners -->
+  <div class="side-banners">
+    <a href="#" class="banner-left">
+      <div class="banner-content">
+        <img src="assets/images/bn1.jpg" alt="Chicken Jerky">
+      </div>
+    </a>
+    <a href="#" class="banner-right">
+      <div class="banner-content">
+        <img src="assets/images/bn2.webp" alt="Yak Cheese">
+        
+      </div>
+    </a>
+  </div>
+
+ 
+  <!-- Main Banners -->
+  <section class="banner-section">
+    <div class="banner-container">
+      <div class="banner-wrapper" [style.transform]="'translateX(-' + (currentSlide * 100) + '%)'">
+        <div class="banner-slide" *ngFor="let banner of banners">
+          <img [src]="banner.image" [alt]="banner.title">
+          <div class="banner-content">
+            <h2>{{banner.title}}</h2>
+            <p>{{banner.description}}</p>
+          </div>
+        </div>
+      </div>
+      
+      <button class="banner-nav prev" (click)="prevSlide()">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <button class="banner-nav next" (click)="nextSlide()">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+
+      <div class="banner-indicators">
+        <button 
+          class="indicator" 
+          *ngFor="let banner of banners; let i = index"
+          [class.active]="i === currentSlide"
+          (click)="goToSlide(i)">
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Danh mục nổi bật -->
+  <section class="featured-categories py-5">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">DANH MỤC NỔI BẬT</h2>
+        <div class="section-icon-wrapper">
+          <span class="decorative-line left"></span>
+          <div class="section-icon">
+            <!-- <i class="fas fa-paw"></i> --><i class="fa-solid fa-volleyball"></i>
+          </div>
+          <span class="decorative-line right"></span>
+        </div>
+        <p class="section-desc">Khám phá các sản phẩm chất lượng dành cho đam mê của bạn</p>
+        <a href="#" class="view-more">Xem thêm</a>
+      </div>
+
+      <!-- grid -->
+      <div class="row">
+        <div class="col-md-2" *ngFor="let category of featuredCategories">
+          <div class="category-card">
+            <div class="category-image">
+              <img [src]="category.image" [alt]="category.name" class="img-fluid">
+              <!-- Thêm icon overlay -->
+              <div class="category-icon">
+                <i [class]="category.icon"></i>
+              </div>
+            </div>
+            <div class="category-info">
+              <h4>{{category.name}}</h4>
+              <p>{{category.description}}</p>
+              <!-- Thêm số lượng sản phẩm -->
+              <span class="product-count">{{category.productCount}} sản phẩm</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Sản phẩm mới
+  <section class="new-products py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 text-center mb-4">
+          <h2 class="section-title">
+            <span class="arrow-left">◄</span>
+            SẢN PHẨM MỚI - NEW ARRIVALS
+            <span class="arrow-right">►</span>
+          </h2>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-3" *ngFor="let product of products">
+          <div class="product-card">
+            <div class="product-image">
+              <img [src]="product.image" [alt]="product.name" class="img-fluid">
+            </div>
+            <div class="product-info">
+              <h4>{{product.name}}</h4>
+              <p>{{product.description}}</p>
+              <div class="product-price">
+                <span class="price">{{formatPrice(product.price)}}đ</span>
+                <span class="original-price" *ngIf="product.originalPrice">
+                  {{formatPrice(product.originalPrice)}}đ
+                </span>
+              </div>
+              <button class="btn btn-primary">Mua ngay</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+  <!--  product-list -->
+  <app-product-list></app-product-list>
+  
+</div>

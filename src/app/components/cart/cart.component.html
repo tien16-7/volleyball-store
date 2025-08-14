@@ -1,0 +1,49 @@
+<div class="cart-container">
+  <h2>Giỏ hàng của bạn ({{cartCount}} sản phẩm)</h2>
+  
+  <div class="cart-empty" *ngIf="cartItems.length === 0">
+    <p>Giỏ hàng của bạn đang trống</p>
+    <button routerLink="/products">Tiếp tục mua sắm</button>
+  </div>
+
+  <div class="cart-content" *ngIf="cartItems.length > 0">
+    <div class="cart-items">
+      <div class="cart-item" *ngFor="let item of cartItems">
+        <img [src]="item.image" [alt]="item.name">
+        <div class="item-details">
+          <h3>{{item.name}}</h3>
+          <p class="price">{{item.price | currency:'VND':'symbol':'1.0-0'}}</p>
+          
+          <div class="quantity-controls">
+            <button (click)="decreaseQuantity(item)">-</button>
+            <span>{{item.quantity}}</span>
+            <button (click)="increaseQuantity(item)">+</button>
+          </div>
+          
+          <button class="remove-btn" (click)="removeItem(item)">
+            <i class="fas fa-trash"></i> Xóa
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-summary">
+      <h3>Tổng đơn hàng</h3>
+      <div class="summary-row">
+        <span>Tạm tính:</span>
+        <span>{{subtotal | currency:'VND':'symbol':'1.0-0'}}</span>
+      </div>
+      <div class="summary-row">
+        <span>Phí vận chuyển:</span>
+        <span>{{shippingFee | currency:'VND':'symbol':'1.0-0'}}</span>
+      </div>
+      <div class="summary-row total">
+        <span>Tổng cộng:</span>
+        <span>{{total | currency:'VND':'symbol':'1.0-0'}}</span>
+      </div>
+      <button class="checkout-btn" routerLink="/checkout">
+        Tiến hành thanh toán
+      </button>
+    </div>
+  </div>
+</div> 

@@ -1,0 +1,237 @@
+<div class="container-fluid" *ngIf="product">
+  <div class="product-detail-wrapper">
+    <!-- Sidebar danh mục -->
+    <aside class="sidebar">
+      <div class="category-sidebar">
+        <div class="sidebar-header">
+          <i class="fas fa-list"></i>
+          Danh mục sản phẩm
+        </div>
+        <ul class="category-list">
+          <li class="category-item">
+            <a href="#" class="category-link">
+             Bóng 
+            </a>
+          </li>
+          <li class="category-item">
+            <a href="#" class="category-link">
+           Quần áo
+            </a>
+          </li>
+          <li class="category-item">
+            <a href="#" class="category-link">
+            Thực phẩm chức năng
+            </a>
+          </li>
+          <li class="category-item">
+            <a href="#" class="category-link">
+              Dụng cụ thể thao
+            </a>
+          </li>
+          <!-- <li class="category-item">
+            <a href="#" class="category-link">
+              <i class="fas fa-home"></i>
+              Nhà & Chuồng
+            </a>
+          </li> -->
+          <li class="category-item">
+            <a href="#" class="category-link">
+              <!-- <i class="fas fa-medkit"></i> -->
+              Chăm sóc sức khỏe
+            </a>
+          </li>
+          <!-- <li class="category-item">
+            <a href="#" class="category-link">
+              <i class="fas fa-bath"></i>
+              Vệ sinh & Làm đẹp
+            </a>
+          </li>
+          <li class="category-item">
+            <a href="#" class="category-link">
+              <i class="fas fa-utensils"></i>
+              Bát ăn & Phụ kiện
+            </a>
+          </li> -->
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+      <!-- Breadcrumb -->
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/">Trang chủ</a></li>
+          <li class="breadcrumb-item"><a href="/products">Sản phẩm</a></li>
+          <li class="breadcrumb-item active" aria-current="page">{{product.name}}</li>
+        </ol>
+      </nav>
+
+      <div class="product-content">
+        <!-- Product main info -->
+        <div class="product-main">
+          <!-- Product image -->
+          <div class="product-image-section">
+            <div class="product-image-container">
+              <img [src]="product.image" [alt]="product.name" class="product-image">
+              <span class="discount-badge" *ngIf="calculateDiscount() > 0">
+                -{{calculateDiscount()}}%
+              </span>
+            </div>
+          </div>
+
+          <!-- Product info -->
+          <div class="product-info-section">
+            <h1 class="product-title">{{product.name}}</h1>
+            
+            <div class="product-rating">
+              <div class="stars">
+                <i class="fas fa-star" *ngFor="let star of [1,2,3,4,5]"
+                   [class.text-warning]="star <= product.rating"
+                   [class.text-muted]="star > product.rating"></i>
+              </div>
+              <span class="rating-text">{{product.rating || 0}}/5 ({{product.reviewCount || 0}} đánh giá)</span>
+            </div>
+
+            <div class="product-price">
+              <span class="price-current">{{product.price | currency:'VND':'symbol':'1.0-0'}}</span>
+              <span class="price-original" *ngIf="product.originalPrice">
+                {{product.originalPrice | currency:'VND':'symbol':'1.0-0'}}
+              </span>
+            </div>
+
+            <p class="product-description">{{product.description}}</p>
+
+            <!-- Quantity -->
+            <div class="quantity-section">
+              <label class="quantity-label">Số lượng:</label>
+              <div class="quantity-control">
+                <button type="button" (click)="decreaseQuantity()">
+                  <i class="fas fa-minus"></i>
+                </button>
+                <input type="number" [(ngModel)]="quantity" min="1" [max]="product.stock">
+                <button type="button" (click)="increaseQuantity()">
+                  <i class="fas fa-plus"></i>
+                </button>
+              </div>
+              <div class="stock-info">Còn {{product.stock}} sản phẩm</div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="action-buttons">
+              <button class="btn-add-cart" 
+                      (click)="addToCart()"
+                      [disabled]="product.stock === 0">
+                <i class="fas fa-cart-plus"></i>
+                {{product.stock === 0 ? 'Hết hàng' : 'Thêm vào giỏ hàng'}}
+              </button>
+              <button class="btn-buy-now" 
+                      (click)="buyNow()"
+                      [disabled]="product.stock === 0">
+                <i class="fas fa-bolt"></i>
+                Mua ngay
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product details -->
+        <div class="product-details">
+          <div class="details-header">
+            <i class="fas fa-info-circle"></i>
+            Thông tin chi tiết
+          </div>
+          <div class="details-content">
+            <div class="details-grid">
+              <div class="detail-item">
+                <span class="detail-label">Thương hiệu:</span>
+                <span class="detail-value">{{product.brand || 'Royal Dog'}}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Xuất xứ:</span>
+                <span class="detail-value">{{product.origin || 'Việt Nam'}}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Trọng lượng:</span>
+                <span class="detail-value">{{product.weight || '500g'}}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Kích thước:</span>
+                <span class="detail-value">{{product.size || '15x10x5 cm'}}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Độ tuổi phù hợp:</span>
+                <span class="detail-value">{{product.ageRange || 'Mọi lứa tuổi'}}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Bảo quản:</span>
+                <span class="detail-value">{{product.storage || 'Nơi khô ráo, thoáng mát'}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product description -->
+        <div class="product-description-section">
+          <div class="description-header">
+            <i class="fas fa-file-alt"></i>
+            Mô tả sản phẩm
+          </div>
+          <div class="description-content">
+            <div class="description-text">
+              <p><strong>{{product.name}}</strong> là sản phẩm chất lượng cao được thiết kế đặc biệt cho thú cưng của bạn. 
+              Với công thức dinh dưỡng cân bằng và hương vị thơm ngon, sản phẩm này sẽ mang lại trải nghiệm tuyệt vời cho boss nhà bạn.</p>
+              
+              <p>Sản phẩm được sản xuất theo tiêu chuẩn quốc tế, đảm bảo an toàn và chất lượng cao nhất. 
+              Thành phần tự nhiên, không chất bảo quản có hại, phù hợp với mọi giống và độ tuổi.</p>
+            </div>
+            
+            <h4 style="color: #ff6b35; margin-bottom: 15px;">Đặc điểm nổi bật:</h4>
+            <ul class="features-list">
+              <li>Thành phần tự nhiên 100%, không chất bảo quản có hại</li>
+              <li>Giàu protein và vitamin thiết yếu cho sự phát triển</li>
+              <li>Hương vị thơm ngon, kích thích vị giác của thú cưng</li>
+              <li>Dễ tiêu hóa, phù hợp với hệ tiêu hóa nhạy cảm</li>
+              <li>Bao bì tiện lợi, dễ bảo quản và sử dụng</li>
+              <li>Được kiểm định chất lượng nghiêm ngặt</li>
+            </ul>
+
+            <h4 style="color: #ff6b35; margin: 20px 0 15px;">Hướng dẫn sử dụng:</h4>
+            <ul class="features-list">
+              <li>Cho ăn 2-3 lần/ngày tùy theo kích thước và độ tuổi</li>
+              <li>Luôn để nước sạch bên cạnh khi cho ăn</li>
+              <li>Bảo quản nơi khô ráo, thoáng mát</li>
+              <li>Đậy kín sau khi sử dụng để giữ độ tươi ngon</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Related products -->
+        <div class="related-products" *ngIf="relatedProducts.length > 0">
+          <div class="related-header">
+            <h3 class="related-title">Sản phẩm cùng loại</h3>
+            <p class="related-subtitle">Những sản phẩm tương tự có thể bạn quan tâm</p>
+          </div>
+          
+          <div class="related-grid">
+            <div class="related-product" *ngFor="let relatedProduct of relatedProducts">
+              <img [src]="relatedProduct.image" [alt]="relatedProduct.name">
+              <div class="related-info">
+                <h4 class="related-name">{{relatedProduct.name}}</h4>
+                <div class="related-price">{{relatedProduct.price | currency:'VND':'symbol':'1.0-0'}}</div>
+                <div class="related-actions">
+                  <button class="btn-view" [routerLink]="['/products', relatedProduct.id]">
+                    <i class="fas fa-eye"></i> Xem
+                  </button>
+                  <button class="btn-cart" (click)="addRelatedToCart(relatedProduct)">
+                    <i class="fas fa-cart-plus"></i> Mua
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

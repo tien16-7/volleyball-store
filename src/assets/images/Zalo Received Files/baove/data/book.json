@@ -1,0 +1,21 @@
+[
+    {
+      "id": "1",
+      "title": "Chuyển Thể Từ 'Dế Mèn Phiêu Lưu Ký'",
+      "author": "Tô Hoài",
+      "price": 59000,
+      "year": 2023,
+      "discount": 15,
+      "image": "img1.jpg"
+    },
+    {
+      "id": "2",
+      "title": "Truyện Cổ Tích Thế Giới - 80 Ngày",
+      "author": "Jules Verne",
+      "price": 102000,
+      "year": 2022,
+      "discount": 15,
+      "image": "img2.jpg"
+    }
+  ]
+  

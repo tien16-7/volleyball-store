@@ -1,0 +1,276 @@
+<header class="site-header">
+  <!-- Top banner -->
+  <div class="top-banner">
+    <div class="container">
+      <div class="banner-slider">
+        <button class="banner-nav-btn prev" (click)="prevBanner()">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="banner-content">
+          <a href="#" class="banner-text">
+            <!-- <i class="fas fa-paw"></i> -->
+            <i class="fas fa-heart"></i>
+            {{bannerTexts[currentBanner]}}
+            <i class="fas fa-heart"></i>
+          </a>
+        </div>
+        <button class="banner-nav-btn next" (click)="nextBanner()">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main header -->
+  <div class="main-header">
+    <div class="container">
+      <div class="header-content">
+        <!-- Left section - Hotline -->
+        <div class="header-left">
+          <div class="hotline">
+            <i class="fas fa-phone-alt"></i>
+            <div class="hotline-info">
+              <span class="hotline-label">Hotline</span>
+              <a href="tel:0909253167" class="hotline-number">0909.253.167</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center section - Logo -->
+        <div class="header-center">
+          <div class="logo">
+            <a routerLink="/">
+              <img src="assets/images/logodep.png" alt="Royal Dog" class="logo-img">
+            </a>
+          </div>
+        </div>
+
+        <!-- Right section - Search, Language, Cart, User -->
+        <div class="header-right">
+          <div class="search-container">
+            <div class="search-box">
+              <input type="text" 
+                     class="search-input" 
+                     placeholder="Tìm kiếm sản phẩm..."
+                     #searchInput
+                     (keyup.enter)="onSearch()">
+              <button class="search-btn" (click)="onSearch()">
+                <i class="fas fa-search"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <!-- Language Selector -->
+            <div class="language-selector">
+              <div class="language-toggle" (click)="toggleLanguage()">
+                <img [src]="currentLanguage === 'vi' ? 'assets/images/flags/vi.webp' : 'assets/images/flags/en.webp'" 
+                     [alt]="currentLanguage === 'vi' ? 'Tiếng Việt' : 'English'" 
+                     class="flag-icon">
+                <i class="fas fa-chevron-down"></i>
+              </div>
+            </div>
+
+            <!-- Cart -->
+            <div class="cart-container">
+              <a routerLink="/gio-hang" class="cart-link">
+                <div class="cart-icon">
+                  <i class="fas fa-shopping-bag"></i>
+                  <span class="cart-count" *ngIf="cartItemCount > 0">{{ cartItemCount }}</span>
+                </div>
+                <div class="cart-info">
+                  <span class="cart-label">Giỏ hàng</span>  
+                  <!-- <span class="cart-count">{{cartItemCount}} sản phẩm</span> -->
+                </div>
+              </a>
+            </div>
+
+            <!-- User Account -->
+            <div class="user-container">
+              <div class="user-menu" (click)="toggleUserMenu()">
+                <div class="user-icon">
+                  <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="user-info">
+                  <ng-container *ngIf="authService.isLoggedIn(); else notLoggedIn">
+                    <span class="user-label">{{ authService.getCurrentUser()?.fullName }}</span>
+                    <span class="user-status">{{ authService.isAdmin() ? 'Quản trị' : 'Thành viên' }}</span>
+                  </ng-container>
+                  <ng-template #notLoggedIn>
+                    <span class="user-label">Tài khoản</span>
+                    <span class="user-status">Đăng nhập</span>
+                  </ng-template>
+                </div>
+                <div class="user-dropdown" *ngIf="isUserMenuOpen">
+                  <ng-container *ngIf="authService.isLoggedIn(); else loginButtons">
+                    <!-- Menu cho user đã đăng nhập -->
+                    <a routerLink="/profile" class="dropdown-item">
+                      <i class="fas fa-user"></i>
+                      Thông tin tài khoản
+                    </a>
+                    <a routerLink="/orders" class="dropdown-item">
+                      <i class="fas fa-shopping-bag"></i>
+                      Đơn hàng của tôi
+                    </a>
+                    <!-- Chỉ hiện menu admin khi user là admin -->
+                    <ng-container *ngIf="authService.isAdmin()">
+                      <a routerLink="/quan-ly/san-pham" class="dropdown-item">
+                        <i class="fas fa-cog"></i>
+                        Quản lý sản phẩm
+                      </a>
+                    </ng-container>
+                    <button (click)="logout()" class="dropdown-item">
+                      <i class="fas fa-sign-out-alt"></i>
+                      Đăng xuất
+                    </button>
+                  </ng-container>
+                  <ng-template #loginButtons>
+                    <!-- Menu cho user chưa đăng nhập -->
+                    <a routerLink="/auth/login" class="dropdown-item">
+                      <i class="fas fa-sign-in-alt"></i>
+                      Đăng nhập
+                    </a>
+                    <a routerLink="/auth/register" class="dropdown-item">
+                      <i class="fas fa-user-plus"></i>
+                      Đăng ký
+                    </a>
+                  </ng-template>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+<!-- Mobile menu toggle -->
+<div class="mobile-menu-toggle" (click)="toggleMobileMenu()">
+  <i class="fas fa-bars"></i>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Navigation -->
+<nav class="main-nav" [class.mobile-open]="isMobileMenuOpen">
+<div class="container">
+<ul class="nav-menu">
+<li class="nav-item dropdown" 
+    (mouseenter)="showDropdown('dog')" 
+    (mouseleave)="hideDropdown('dog')">
+  <a class="nav-link" routerLink="/dog">
+    <!-- <i class="fas fa-dog"></i> -->🏐
+    <span>Bóng</span>
+    <i class="fas fa-chevron-down dropdown-arrow"></i>
+  </a>
+  <div class="dropdown-menu" *ngIf="activeDropdown === 'dog'">
+    <div class="dropdown-content">
+      <a href="#" class="dropdown-item">Bóng chuyền trong nhà</a>
+      <a href="#" class="dropdown-item">Bóng chuyền bãi biển</a>
+      <a href="#" class="dropdown-item">Bóng chuyền hơi</a>
+    </div>
+  </div>
+</li>
+
+<li class="nav-item dropdown" 
+    (mouseenter)="showDropdown('cat')" 
+    (mouseleave)="hideDropdown('cat')">
+  <a class="nav-link" routerLink="/cat">
+    <!-- <i class="fas fa-cat"></i> -->👟
+    <span>Giày</span>
+    <i class="fas fa-chevron-down dropdown-arrow"></i>
+  </a>
+  <div class="dropdown-menu" *ngIf="activeDropdown === 'cat'">
+    <div class="dropdown-content">
+      <a href="#" class="dropdown-item">Giày thi đấu</a>
+      <a href="#" class="dropdown-item">Giày tập luyện</a>
+      <a href="#" class="dropdown-item">Giày bóng chuyền hơi</a>
+    </div>
+  </div>
+</li>
+
+<li class="nav-item dropdown" 
+    (mouseenter)="showDropdown('kitchen')" 
+    (mouseleave)="hideDropdown('kitchen')">
+  <a class="nav-link" routerLink="/kitchen">
+    <!-- <i class="fas fa-utensils"></i> -->🎽
+    <span>Quần & Áo</span>
+    <i class="fas fa-chevron-down dropdown-arrow"></i>
+  </a>
+  <div class="dropdown-menu" *ngIf="activeDropdown === 'kitchen'">
+    <div class="dropdown-content">
+      <a href="#" class="dropdown-item">Đồ thi đấu</a>
+      <a href="#" class="dropdown-item">Đồ tập luyện</a>
+      <a href="#" class="dropdown-item">Đồ giữ nhiệt</a>
+    </div>
+  </div>
+</li>
+
+<li class="nav-item sale-item">
+  <a class="nav-link sale-link" routerLink="/sale">
+    <i class="fas fa-fire"></i>
+    <span>Sale - Giảm Giá</span>
+    <span class="sale-badge">HOT</span>
+  </a>
+</li>
+
+<li class="nav-item dropdown" 
+    (mouseenter)="showDropdown('brands')" 
+    (mouseleave)="hideDropdown('brands')">
+  <a class="nav-link" routerLink="/brands">
+    <i class="fas fa-award"></i>
+    <span>Thương hiệu</span>
+    <i class="fas fa-chevron-down dropdown-arrow"></i>
+  </a>
+  <div class="dropdown-menu" *ngIf="activeDropdown === 'brands'">
+    <div class="dropdown-content">
+      <a href="#" class="dropdown-item">Mikasa</a>
+      <a href="#" class="dropdown-item">Molten</a>
+      <a href="#" class="dropdown-item">Grand Sport</a>
+      <a href="#" class="dropdown-item">Kamito</a>
+      <a href="#" class="dropdown-item">Wilson</a>
+   
+    </div>
+  </div>
+</li>
+
+<li class="nav-item dropdown" 
+    (mouseenter)="showDropdown('about')" 
+    (mouseleave)="hideDropdown('about')">
+  <a class="nav-link" routerLink="/about">
+    <i class="fas fa-info-circle"></i>
+    <span>Về Chúng Tôi</span>
+    <i class="fas fa-chevron-down dropdown-arrow"></i>
+  </a>
+  <div class="dropdown-menu" *ngIf="activeDropdown === 'about'">
+    <div class="dropdown-content">
+      <a href="#" class="dropdown-item">Giới thiệu</a>
+      <a href="#" class="dropdown-item">Liên hệ</a>
+      <a href="#" class="dropdown-item">Tuyển dụng</a>
+    </div>
+  </div>
+</li>
+
+<li class="nav-item dropdown" 
+    (mouseenter)="showDropdown('news')" 
+    (mouseleave)="hideDropdown('news')">
+  <a class="nav-link" routerLink="/news">
+    <i class="fas fa-newspaper"></i>
+    <span>Tin tức</span>
+    <i class="fas fa-chevron-down dropdown-arrow"></i>
+  </a>
+  <div class="dropdown-menu" *ngIf="activeDropdown === 'news'">
+    <div class="dropdown-content">
+      <a href="#" class="dropdown-item">Tin thể thao</a>
+      <a href="#" class="dropdown-item">Hướng dẫn luật</a>
+      <a href="#" class="dropdown-item">Khuyến mãi</a>
+    </div>
+  </div>
+</li>
+<li class="nav-item">
+  <a class="nav-link" routerLink="/quan-ly/san-pham">
+    <i class="fas fa-cog"></i>
+    <span>Quản lý</span>
+  </a>
+</li>
+</ul>
+</div>
+</nav>
+</header>

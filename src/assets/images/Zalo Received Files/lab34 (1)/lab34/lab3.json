@@ -1,0 +1,25 @@
+{
+  "products": [
+    {
+      "id": "1743129505401",
+      "name": "Phake",
+      "price": "10000000",
+      "description": "Ngố",
+      "img": "/img/nintendo_switch_oled_model_with_white_joy-con_animal_crossing_bundle_00-1400x1400.jpg"
+    },
+    {
+      "id": "1743130197701",
+      "name": "Thình",
+      "price": "10000000",
+      "description": "Ngáo",
+      "img": "/img/playstation_5_pro-1400x1400.jpg"
+    },
+    {
+      "name": "Yang",
+      "price": "1000000",
+      "description": "ncxx",
+      "img": "/img/nintendo_switch_oled_model_with_white_joy-con_animal_crossing_bundle_00-1400x1400.jpg",
+      "id": "1743132464640"
+    }
+  ]
+}

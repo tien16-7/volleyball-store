@@ -1,0 +1,266 @@
+<footer class="main-footer">
+  <!-- Decorative Wave -->
+  <div class="footer-wave">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" class="shape-fill"></path>
+      <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5" class="shape-fill"></path>
+      <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" class="shape-fill"></path>
+    </svg>
+  </div>
+
+  <!-- Main Footer Content -->
+  <div class="footer-content">
+    <div class="container">
+      <!-- Top Section -->
+      <div class="footer-top">
+        <div class="row">
+          <!-- Company Info -->
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="footer-section company-info">
+              <div class="footer-logo">
+                <img src="assets/images/logo.png" alt="Pet Store" class="logo-img">
+                <h3 class="company-name">Volley Store</h3>
+              </div>
+              <p class="company-desc">
+                Nơi cung cấp các sản phẩm bóng chuyền chất lượng cao dành cho người chơi ở mọi trình độ.
+                Chúng tôi hiểu rằng thể thao không chỉ là hoạt động giải trí, mà còn là đam mê và phong cách sống.
+              </p>
+              <div class="social-links">
+                <a href="#" class="social-link facebook" (click)="openSocial('facebook')">
+                  <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="social-link instagram" (click)="openSocial('instagram')">
+                  <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="social-link youtube" (click)="openSocial('youtube')">
+                  <i class="fab fa-youtube"></i>
+                </a>
+                <a href="#" class="social-link tiktok" (click)="openSocial('tiktok')">
+                  <i class="fab fa-tiktok"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="col-lg-2 col-md-6 mb-4">
+            <div class="footer-section">
+              <h5 class="footer-title">
+                <!-- <i class="fas fa-paw"></i> -->
+                Danh mục
+              </h5>
+              <ul class="footer-links">
+                <li><a routerLink="/dog" (click)="trackClick('dog')">Sản phẩm cho học sinh</a></li>
+                <li><a routerLink="/cat" (click)="trackClick('cat')">Sản phẩm cho thi đấu</a></li>
+                <li><a routerLink="/food" (click)="trackClick('food')">Phụ kiện</a></li>
+                <li><a routerLink="/toys" (click)="trackClick('toys')">Đồ chơi</a></li>
+                <li><a routerLink="/accessories" (click)="trackClick('accessories')">Phụ kiện</a></li>
+                <li><a routerLink="/healthcare" (click)="trackClick('healthcare')">Chăm sóc sức khỏe</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Services -->
+          <div class="col-lg-2 col-md-6 mb-4">
+            <div class="footer-section">
+              <h5 class="footer-title">
+                <i class="fas fa-heart"></i>
+                Dịch vụ
+              </h5>
+              <ul class="footer-links">
+                <li><a routerLink="/bong" (click)="trackClick('bong')">Các loại bóng chuyền</a></li>
+                <li><a routerLink="/phukien" (click)="trackClick('phukien')">Phụ kiện bóng chuyền</a></li>
+                <li><a routerLink="/tapluyen" (click)="trackClick('tapluyen')">Dụng cụ tập luyện</a></li>
+                <li><a routerLink="/santhi" (click)="trackClick('santhi')">Thuê sân thi đấu</a></li>
+                <li><a routerLink="/giaohang" (click)="trackClick('giaohang')">Giao hàng toàn quốc</a></li>
+                <li><a routerLink="/tuvan" (click)="trackClick('tuvan')">Tư vấn chọn bóng</a></li>
+                
+              </ul>
+            </div>
+          </div>
+
+          <!-- Support -->
+          <div class="col-lg-2 col-md-6 mb-4">
+            <div class="footer-section">
+              <h5 class="footer-title">
+                <i class="fas fa-headset"></i>
+                Hỗ trợ
+              </h5>
+              <ul class="footer-links">
+                <li><a routerLink="/help" (click)="trackClick('help')">Trung tâm trợ giúp</a></li>
+                <li><a routerLink="/shipping" (click)="trackClick('shipping')">Chính sách giao hàng</a></li>
+                <li><a routerLink="/returns" (click)="trackClick('returns')">Đổi trả hàng</a></li>
+                <li><a routerLink="/warranty" (click)="trackClick('warranty')">Bảo hành</a></li>
+                <li><a routerLink="/faq" (click)="trackClick('faq')">Câu hỏi thường gặp</a></li>
+                <li><a routerLink="/contact" (click)="trackClick('contact')">Liên hệ</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Contact & Newsletter -->
+          <div class="col-lg-2 col-md-6 mb-4">
+            <div class="footer-section">
+              <h5 class="footer-title">
+                <i class="fas fa-envelope"></i>
+                Liên hệ
+              </h5>
+              <div class="contact-info">
+                <div class="contact-item">
+                  <i class="fas fa-map-marker-alt"></i>
+                  <span> Trung Mỹ Tây<br>Quận 12, TP.HCM</span>
+                </div>
+                <div class="contact-item">
+                  <i class="fas fa-phone"></i>
+                  <a href="tel:0909253167">0909090909</a>
+                </div>
+                <div class="contact-item">
+                  <i class="fas fa-envelope"></i>
+                  <a href="mailto:info&#64;royalpetstore.vn">tien&#64;gmail.vn</a>
+                </div>
+                <div class="contact-item">
+                  <i class="fas fa-clock"></i>
+                  <span>8:00 - 22:00 (Hàng ngày)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Newsletter Section -->
+        <!-- <div class="newsletter-section">
+          <div class="row align-items-center">
+            <div class="col-lg-6">
+              <div class="newsletter-content">
+                <h4 class="newsletter-title">
+                  <i class="fas fa-paper-plane"></i>
+                  Đăng ký nhận tin khuyến mãi
+                </h4>
+                <p class="newsletter-desc">Nhận thông tin về sản phẩm mới và ưu đãi đặc biệt</p>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <form class="newsletter-form" (ngSubmit)="subscribeNewsletter()" #newsletterForm="ngForm">
+                <div class="input-group">
+                  <input 
+                    type="email" 
+                    class="form-control newsletter-input" 
+                    placeholder="Nhập email của bạn..."
+                    [(ngModel)]="newsletterEmail"
+                    name="email"
+                    required
+                    #emailInput="ngModel">
+                  <button 
+                    type="submit" 
+                    class="btn newsletter-btn"
+                    [disabled]="!newsletterForm.valid || isSubscribing">
+                    <i class="fas fa-paper-plane" *ngIf="!isSubscribing"></i>
+                    <i class="fas fa-spinner fa-spin" *ngIf="isSubscribing"></i>
+                    {{isSubscribing ? 'Đang gửi...' : 'Đăng ký'}}
+                  </button>
+                </div>
+                <div class="newsletter-success" *ngIf="subscriptionSuccess">
+                  <i class="fas fa-check-circle"></i>
+                  Cảm ơn bạn đã đăng ký!
+                </div>
+              </form>
+            </div>
+          </div>
+        </div> --> 
+
+        <!-- Features Section -->
+        <div class="features-section">
+          <div class="row">
+            <div class="col-lg-3 col-md-6 mb-3">
+              <div class="feature-item">
+                <div class="feature-icon">
+                  <i class="fas fa-shipping-fast"></i>
+                </div>
+                <div class="feature-content">
+                  <h6>Giao hàng nhanh</h6>
+                  <p>Miễn phí giao hàng đơn từ 500k</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-3">
+              <div class="feature-item">
+                <div class="feature-icon">
+                  <i class="fas fa-medal"></i>
+                </div>
+                <div class="feature-content">
+                  <h6>Chất lượng đảm bảo</h6>
+                  <p>Sản phẩm chính hãng 100%</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-3">
+              <div class="feature-item">
+                <div class="feature-icon">
+                  <i class="fas fa-undo-alt"></i>
+                </div>
+                <div class="feature-content">
+                  <h6>Đổi trả dễ dàng</h6>
+                  <p>Đổi trả trong 30 ngày</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-3">
+              <div class="feature-item">
+                <div class="feature-icon">
+                  <i class="fas fa-phone-alt"></i>
+                </div>
+                <div class="feature-content">
+                  <h6>Hỗ trợ 24/7</h6>
+                  <p>Tư vấn miễn phí mọi lúc</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Section -->
+      <div class="footer-bottom">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <div class="copyright">
+              <p>&copy; 2024 Royal Pet Store. Tất cả quyền được bảo lưu.</p>
+              <div class="legal-links">
+                <a routerLink="/privacy">Chính sách bảo mật</a>
+                <a routerLink="/terms">Điều khoản sử dụng</a>
+                <a routerLink="/cookies">Cookie Policy</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="payment-methods">
+              <span class="payment-label">Phương thức thanh toán:</span>
+              <div class="payment-icons">
+                <img src="assets/images/payments/visa.png" alt="Visa" class="payment-icon">
+                <img src="assets/images/payments/mastercard.png" alt="Mastercard" class="payment-icon">
+                <img src="assets/images/payments/momo.png" alt="MoMo" class="payment-icon">
+                <img src="assets/images/payments/zalopay.png" alt="ZaloPay" class="payment-icon">
+                <img src="assets/images/payments/vnpay.png" alt="VNPay" class="payment-icon">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button 
+    class="back-to-top" 
+    (click)="scrollToTop()"
+    [class.visible]="showBackToTop">
+    <i class="fas fa-paw"></i>
+  </button>
+
+  <!-- Floating Pets -->
+  <div class="floating-pets">
+    <div class="floating-pet pet-1">🐕</div>
+    <div class="floating-pet pet-2">🐱</div>
+    <div class="floating-pet pet-3">🐰</div>
+    <div class="floating-pet pet-4">🐹</div>
+  </div>
+</footer>

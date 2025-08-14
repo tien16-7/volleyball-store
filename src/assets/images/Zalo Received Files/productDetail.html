@@ -1,0 +1,45 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Product</title>
+</head>
+
+<body>
+    <div id="product-detail"></div>
+    <script>
+
+        const products = [
+            { id: 1, name: "iphone 5", price: 200, des: "iphone 5 Apple" },
+            { id: 2, name: "iphone 6", price: 250, des: "iphone 6 Apple" },
+            { id: 3, name: "iphone 7", price: 250, des: "iphone 7 Apple" }
+        ];
+
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = parseInt(urlParams.get("id"));
+        const product = products.find(sp => sp.id === productId);
+
+        let kq = "";
+
+        if (product) {
+
+            kq += `
+                <div class="product">
+                    <h3>${product.name}</h3>
+                    <p>Giá: ${product.price.toLocaleString()} VND</p>
+                    <p>Mô tả: ${product.des}</p>
+                    <a href="index.html">Back</a>
+                </div>
+            
+            `;
+
+        }
+
+        document.getElementById("product-detail").innerHTML = kq;
+
+    </script>
+</body>
+
+</html>
